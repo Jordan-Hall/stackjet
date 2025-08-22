@@ -1,0 +1,20 @@
+use anyhow::Result; use serde_json::json; use stackjet::store::{self, repo_paths, write_commit, read_refs, write_refs}; use stackjet::types; use crate::handlers::output::output; use super::common::cwd;
+
+fn enumerate_branch_heads(git_dir: &std::path::Path) -> Vec<serde_json::Value> {
+    let mut branches = Vec::new(); let heads = git_dir.join("refs/heads"); if heads.exists() {
+        if let Ok(rd)=std::fs::read_dir(&heads) { for e in rd.flatten() { if e.file_type().map(|ft| ft.is_file()).unwrap_or(false) { if let Some(name)=e.file_name().to_str() { if let Ok(sha)=std::fs::read_to_string(e.path()) { branches.push(json!({"name":name,"head":sha.trim()})); } } } } }
+    }
+    branches
+}
+
+pub fn handle(path: String, limit: Option<usize>, json_flag: bool) -> Result<()> {
+    let src = std::path::PathBuf::from(&path); let git_dir = src.join(".git"); if !git_dir.exists() { output(json_flag, json!({"error":"not_a_git_repo","path":path})); return Ok(()); }
+    let mut rev_cmd = std::process::Command::new("git"); rev_cmd.current_dir(&src).args(["rev-list","--all"]);
+    let rev_out = match rev_cmd.output() { Ok(o)=>o, Err(e)=> { let branches = enumerate_branch_heads(&git_dir); output(json_flag, json!({"ok":true,"git_repo":path,"branches":branches,"imported":0,"note":"rev_list_exec_failed","error":e.to_string()})); return Ok(()); } };
+    if !rev_out.status.success() { let branches = enumerate_branch_heads(&git_dir); output(json_flag, json!({"ok":true,"git_repo":path,"branches":branches,"imported":0,"note":"rev_list_failed","status":rev_out.status.code()})); return Ok(()); }
+    let mut commits: Vec<String> = String::from_utf8_lossy(&rev_out.stdout).lines().map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect(); if let Some(l)=limit { if commits.len()>l { commits.truncate(l); } } commits.reverse();
+    let paths = repo_paths(cwd()); let mut imported=0usize; let mut last_commit_id: Option<String>=None;
+    for sha in commits { let meta_out = std::process::Command::new("git").current_dir(&src).args(["show","-s","--format=%P%n%ct%n%an%n%B", &sha]).output(); let meta = match meta_out { Ok(o)=>o, Err(_)=> continue }; if !meta.status.success() { continue; } let meta_text = String::from_utf8_lossy(&meta.stdout).to_string(); let mut lines = meta_text.lines(); let parents_line = lines.next().unwrap_or(""); let _ts_line = lines.next().unwrap_or("0"); let author_line = lines.next().unwrap_or("importer"); let message:String = lines.collect::<Vec<_>>().join("\n"); let parent_shas: Vec<String> = parents_line.split_whitespace().map(|s|s.to_string()).collect(); let list_out = std::process::Command::new("git").current_dir(&src).args(["ls-tree","-r","--name-only", &sha]).output(); if let Ok(lo)=list_out { if lo.status.success() { let file_list = String::from_utf8_lossy(&lo.stdout); let mut entries: Vec<types::TreeEntry> = Vec::new(); for f in file_list.lines() { if f.is_empty() { continue; } let blob_out = std::process::Command::new("git").current_dir(&src).args(["show", &format!("{}:{}", sha, f)]).output(); if let Ok(bo)=blob_out { if bo.status.success() { let data = bo.stdout; if let Ok(blob)=store::write_blob(&paths, &data) { entries.push(types::TreeEntry { name: f.to_string(), r#type: "blob".into(), id: blob.id }); } } } } let tree = store::write_tree(&paths, entries)?; let parents_ids: Vec<String> = if parent_shas.is_empty() { Vec::new() } else { last_commit_id.iter().cloned().take(1).collect() }; let c = write_commit(&paths, parents_ids, tree.id.clone(), Some(message.clone()), author_line)?; last_commit_id = Some(c.id.clone()); imported+=1; } } }
+    if let Some(last)=last_commit_id.clone() { let mut refs = read_refs(&paths)?; refs.head_commit=Some(last.clone()); let branches = refs.branches.get_or_insert_with(|| std::collections::HashMap::new()); branches.insert("import".into(), last.clone()); if refs.main.is_none() { refs.main=Some(last.clone()); } write_refs(&paths,&refs)?; }
+    let branches = enumerate_branch_heads(&git_dir); output(json_flag, json!({"ok":true,"git_repo":path,"imported":imported,"head":last_commit_id,"branches":branches})); Ok(())
+}

@@ -1,0 +1,223 @@
+{
+  "name": "stackjet-vscode",
+  "displayName": "StackJet",
+  "description": "AI-native StackJet DVCS integration: status, diff, commits, and Hub actions.",
+  "version": "0.0.1",
+  "publisher": "stackjet",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "SCM Providers"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "workspaceContains:.stackjet"
+  ],
+  "main": "dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "stackjet.refresh",
+        "title": "StackJet: Refresh"
+      },
+      {
+        "command": "stackjet.init",
+        "title": "StackJet: Initialize Repository"
+      },
+      {
+        "command": "stackjet.migrateGit",
+        "title": "StackJet: Migrate Git History"
+      },
+      {
+        "command": "stackjet.pickInitOrMigrate",
+        "title": "StackJet: Init or Migrate"
+      },
+      {
+        "command": "stackjet.commit",
+        "title": "StackJet: Commit"
+      },
+      {
+        "command": "stackjet.openInHub",
+        "title": "StackJet: Open in Hub"
+      },
+      {
+        "command": "stackjet.diffFile",
+        "title": "StackJet: Diff File"
+      },
+      {
+        "command": "stackjet.diffFileRich",
+        "title": "StackJet: Diff File (Rich Hunks)"
+      },
+      {
+        "command": "stackjet.pickDiffContext",
+        "title": "StackJet: Pick Diff Context"
+      },
+      {
+        "command": "stackjet.push",
+        "title": "StackJet: Push"
+      },
+      {
+        "command": "stackjet.pull",
+        "title": "StackJet: Pull"
+      },
+      {
+        "command": "stackjet.aiReview",
+        "title": "StackJet: AI Review"
+      },
+      {
+        "command": "stackjet.history",
+        "title": "StackJet: History"
+      },
+      {
+        "command": "stackjet.addRemote",
+        "title": "StackJet: Add Remote"
+      },
+      {
+        "command": "stackjet.switchRemote",
+        "title": "StackJet: Switch Active Remote"
+      },
+      {
+        "command": "stackjet.pushTo",
+        "title": "StackJet: Push To Remote"
+      },
+      {
+        "command": "stackjet.pullFrom",
+        "title": "StackJet: Pull From Remote"
+      }
+      ,{
+        "command": "stackjet.createBranch",
+        "title": "StackJet: Create Branch"
+      }
+      ,{
+        "command": "stackjet.deleteBranch",
+        "title": "StackJet: Delete Branch"
+      }
+      ,{
+        "command": "stackjet.aiSearch",
+        "title": "StackJet: AI Search"
+      }
+      ,{
+        "command": "stackjet.aiAsk",
+        "title": "StackJet: AI Ask"
+      }
+      ,{
+        "command": "stackjet.openAiHit",
+        "title": "StackJet: Open AI Hit"
+      }
+      ,{
+        "command": "stackjet.aiRebuild",
+        "title": "StackJet: AI Rebuild Index"
+      }
+      ,{
+        "command": "stackjet.aiIntent",
+        "title": "StackJet: AI Intent"
+      }
+      ,{
+        "command": "stackjet.mcpList",
+        "title": "StackJet: MCP List Providers"
+      }
+      ,{
+        "command": "stackjet.mcpRun",
+        "title": "StackJet: MCP Run Tool"
+      }
+    ],
+    "views": {
+      "explorer": [
+        { "id": "stackjetBranches", "name": "StackJet Branches", "icon": "$(git-branch)" },
+        { "id": "stackjetHistory", "name": "StackJet History", "icon": "$(history)" }
+        ,{ "id": "stackjetAiResults", "name": "StackJet AI Results", "icon": "$(search)" }
+      ]
+    },
+    "menus": {
+      "explorer/context": [
+        { "command": "stackjet.init", "group": "navigation@1" },
+        { "command": "stackjet.migrateGit", "group": "navigation@2" },
+        { "command": "stackjet.commit", "group": "navigation@3" },
+        { "command": "stackjet.diffFile", "group": "navigation@4" },
+        { "command": "stackjet.diffFileRich", "group": "navigation@5" },
+        { "command": "stackjet.push", "group": "navigation@6" },
+        { "command": "stackjet.pull", "group": "navigation@7" },
+        { "command": "stackjet.history", "group": "navigation@8" },
+        { "command": "stackjet.createBranch", "group": "navigation@9" },
+        { "command": "stackjet.deleteBranch", "group": "navigation@10" },
+        { "command": "stackjet.aiSearch", "group": "navigation@11" },
+        { "command": "stackjet.aiAsk", "group": "navigation@12" },
+        { "command": "stackjet.aiReview", "group": "navigation@13" },
+        { "command": "stackjet.openInHub", "group": "navigation@14" }
+      ],
+      "scm/resourceState/context": [
+        { "command": "stackjet.diffFile", "group": "inline@1" },
+        { "command": "stackjet.diffFileRich", "group": "inline@2" },
+        { "command": "stackjet.stageFile", "group": "inline@3" },
+        { "command": "stackjet.unstageFile", "group": "inline@4" }
+      ],
+      "scm/title": [
+        { "command": "stackjet.commit", "group": "navigation@1" },
+        { "command": "stackjet.push", "group": "navigation@2" },
+        { "command": "stackjet.pull", "group": "navigation@3" },
+        { "command": "stackjet.history", "group": "navigation@4" }
+      ],
+      "view/item/context": [
+        { "when": "view == stackjetBranches && viewItem == stackjetBranch", "command": "stackjet.switchBranch", "group": "inline@1" },
+        { "when": "view == stackjetBranches && viewItem == stackjetBranch", "command": "stackjet.deleteBranch", "group": "inline@2" },
+        { "when": "view == stackjetAiResults && viewItem == stackjetAiHit", "command": "stackjet.openAiHit", "group": "inline@1" }
+      ],
+      "view/title": [
+        { "when": "view == stackjetBranches", "command": "stackjet.createBranch", "group": "navigation@1" },
+        { "when": "view == stackjetBranches", "command": "stackjet.refreshBranches", "group": "navigation@2" },
+        { "when": "view == stackjetHistory", "command": "stackjet.refreshHistory", "group": "navigation@1" },
+        { "when": "view == stackjetAiResults", "command": "stackjet.aiSearch", "group": "navigation@1" },
+        { "when": "view == stackjetAiResults", "command": "stackjet.aiAsk", "group": "navigation@2" },
+        { "when": "view == stackjetAiResults", "command": "stackjet.aiRebuild", "group": "navigation@3" },
+        { "when": "view == stackjetAiResults", "command": "stackjet.aiIntent", "group": "navigation@4" }
+      ]
+    },
+    "configuration": {
+      "title": "StackJet",
+      "properties": {
+        "stackjet.cliPath": {
+          "type": "string",
+          "default": "stackjet",
+          "description": "Path to StackJet CLI executable (default: stackjet)."
+        },
+        "stackjet.hubBaseUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "Base URL of StackJet Hub instance."
+        },
+        "stackjet.statusRefreshIntervalMs": {
+          "type": "number",
+          "default": 10000,
+          "description": "Auto refresh interval for status (ms, 0 disables)."
+        },
+        "stackjet.diff.context": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0,
+          "description": "Default context lines for rich single-file diff hunks (passed to 'diff --context'). Set 0 for only changed lines."
+        },
+        "stackjet.autoDetectCli": {
+          "type": "boolean",
+          "default": true,
+          "description": "When true, extension attempts fallback CLI names (STACKJET, stackjet) if configured cliPath fails."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.4.0",
+    "vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "ignore": "^5.3.1"
+  },
+  "packageManager": "pnpm@10.13.1+sha512.37ebf1a5c7a30d5fabe0c5df44ee8da4c965ca0c5af3dbab28c3a1681b70a256218d05c81c9c0dcf767ef6b8551eb5b960042b9ed4300c59242336377e01cfad"
+}

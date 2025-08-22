@@ -1,0 +1,35 @@
+{
+  "name": "stackjet",
+  "version": "0.1.0",
+  "description": "AI-native Version Control with MCP, prompt-based commits, and stack PRs. Built with TypeScript + Bun.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "STACKJET": "./dist/cli.js",
+    "stackjet": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "bun build --target bun --external:zod --outdir dist src/cli.ts",
+    "dev": "bun run src/cli.ts",
+    "test": "bun test",
+    "lint": "biome check .",
+    "format": "biome format .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.23.8",
+    "elysia": "^1.1.23",
+    "@elysiajs/cors": "^1.1.1",
+    "ignore": "^5.3.1",
+    "typescript": "^5.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.4",
+    "@biomejs/biome": "^1.9.4",
+    "bun-types": "^1.2.20"
+  },
+  "engines": {
+    "bun": ">=1.0.0"
+  },
+  "packageManager": "pnpm@10.13.1+sha512.37ebf1a5c7a30d5fabe0c5df44ee8da4c965ca0c5af3dbab28c3a1681b70a256218d05c81c9c0dcf767ef6b8551eb5b960042b9ed4300c59242336377e01cfad"
+}

@@ -1,0 +1,8 @@
+# StackJet ignore file
+node_modules/
+.git/
+.stackjet/
+dist/
+build/
+*.log
+*.tmp

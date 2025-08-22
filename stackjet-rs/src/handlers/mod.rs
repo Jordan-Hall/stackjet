@@ -1,0 +1,23 @@
+pub mod common;
+pub mod submodule;
+pub mod migrate_git;
+pub mod diff;
+pub mod apply;
+pub mod output;
+// Newly extracted / to-be-extracted handlers (placeholders may compile-empty until implemented)
+pub mod commit;
+pub mod status;
+pub mod stage;
+pub mod branch;
+pub mod log;
+pub mod merge;
+pub mod remote;
+pub mod gc;
+pub mod show;
+pub mod ai;
+pub mod mcp;
+pub mod origin;
+pub mod auth;
+pub mod save;
+pub mod snapshot;
+pub mod intents;

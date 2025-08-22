@@ -1,0 +1,50 @@
+import { Branding } from "./types";
+
+export function usage(jsonMode = false) {
+  if (jsonMode) { console.log(JSON.stringify({ ok: false, error: "usage" })); return; }
+  console.log(`${Branding.shoutCli} — ${Branding.product} (AI-first DVCS)\n`);
+  console.log(`Usage:`);
+  console.log(`  ${Branding.shoutCli} init [--json]`);
+  console.log(`  ${Branding.shoutCli} snapshot`);
+  console.log(`  ${Branding.shoutCli} refs`);
+  console.log(`  ${Branding.shoutCli} propose create --title "..." --base <treeId> --head <treeId>`);
+  console.log(`  ${Branding.shoutCli} propose list`);
+  console.log(`  ${Branding.shoutCli} propose show --id <proposalId>`);
+  console.log(`  ${Branding.shoutCli} stack create --name "..." --items <proposalId,proposalId,...>`);
+  console.log(`  ${Branding.shoutCli} stack validate --items <proposalId,proposalId,...>`);
+  console.log(`  ${Branding.shoutCli} stack order --items <proposalId,proposalId,...>`);
+  console.log(`  ${Branding.shoutCli} stack list`);
+  console.log(`  ${Branding.shoutCli} stack show --id <stackId>`);
+  console.log(`  ${Branding.shoutCli} stack merge --items <proposalId,proposalId,...>`);
+  console.log(`  ${Branding.shoutCli} mcp providers [--set <json>]`);
+  console.log(`  ${Branding.shoutCli} mcp run --provider builtin --tool echo --input '{"x":1}'`);
+  console.log(`  ${Branding.shoutCli} origin add --id <id> --url <url> [--name <name>]`);
+  console.log(`  ${Branding.shoutCli} origin list`);
+  console.log(`  ${Branding.shoutCli} origin remove --id <id>`);
+  console.log(`  ${Branding.shoutCli} origin use --id <id>`);
+  console.log(`  ${Branding.shoutCli} auth login --origin <id> [--user <user>] --token <token>`);
+  console.log(`  ${Branding.shoutCli} auth logout --origin <id>`);
+  console.log(`  ${Branding.shoutCli} auth whoami`);
+  console.log(`  ${Branding.shoutCli} login --url <hubUrl> --token <PAT> [--user <user>] [--id <originId>]`);
+  console.log(`  ${Branding.shoutCli} branch create --name <branch> [--from <commitId>]`);
+  console.log(`  ${Branding.shoutCli} branch switch --name <branch>`);
+  console.log(`  ${Branding.shoutCli} branch delete --name <branch>`);
+  console.log(`  ${Branding.shoutCli} merge ff --target <commitId>`);
+  console.log(`  ${Branding.shoutCli} merge auto --target <commitId>`);
+  console.log(`  ${Branding.shoutCli} diff --a <treeId> --b <treeId>`);
+  console.log(`  ${Branding.shoutCli} clone <repoUrl> [--token <PAT>] [--user <user>]`);
+  console.log(`  ${Branding.shoutCli} remote push`);
+  console.log(`  ${Branding.shoutCli} remote pull`);
+  console.log(`  ${Branding.shoutCli} prompt detect`);
+  console.log(`  ${Branding.shoutCli} commit --tree <treeId> [--message <msg>]`);
+  console.log(`  ${Branding.shoutCli} pipeline detect [--json]`);
+  console.log(`  ${Branding.shoutCli} pipeline create --name <name> [--triggers pull_request,manual] [--steps <json>]`);
+  console.log(`  ${Branding.shoutCli} pipeline list --repo <owner/name>`);
+  console.log(`  ${Branding.shoutCli} pipeline runs --repo <owner/name> --id <pipelineId>`);
+  console.log(`  ${Branding.shoutCli} ai ask --question "How does X work?" [--k 5]`);
+  console.log(`  ${Branding.shoutCli} ai commit --question "Refactor Y" --message "intent: refactor"`);
+  console.log(`  ${Branding.shoutCli} ai review`);
+  console.log(`  ${Branding.shoutCli} graph build [--json]`);
+  console.log(`  ${Branding.shoutCli} graph query --search "symbolName"`);
+    console.log(`${Branding.shoutCli} show --path <file> [--mode base|current] [--json]`);
+}

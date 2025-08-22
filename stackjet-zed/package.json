@@ -1,0 +1,16 @@
+{
+  "name": "stackjet-zed",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Prototype StackJet Zed integration dispatcher.",
+  "type": "module",
+  "main": "dist/dispatcher.js",
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -w -p ."
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.11.30"
+  }
+}

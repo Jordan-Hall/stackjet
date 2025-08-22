@@ -1,0 +1,47 @@
+name = "stackjet"
+display-name = "StackJet"
+authors = ["StackJet Team"]
+version = "0.0.1"
+description = "StackJet AI-native DVCS integration (status, commit, hub link)."
+repository = "https://example.com/stackjet"
+license = "MIT"
+
+# Commands (placeholder; actual Zed plugin commands depend on stable API)
+# Planned runtime entrypoint (future): src/main.ts
+# The Zed plugin system will load a JS/TS module when stable; until then this file documents
+# intended commands mapping to CLI invocations.
+[[commands]]
+name = "stackjet.status"
+description = "Show StackJet status"
+
+[[commands]]
+name = "stackjet.commit"
+description = "Commit via StackJet"
+
+[[commands]]
+name = "stackjet.openHub"
+description = "Open StackJet Hub"
+
+[[commands]]
+name = "stackjet.diffFile"
+description = "Show diff for a file (base vs current)"
+
+[[commands]]
+name = "stackjet.diffFileRich"
+description = "Show rich diff with structured hunks and context"
+
+[[commands]]
+name = "stackjet.pickDiffContext"
+description = "Set preferred diff context lines"
+
+[[commands]]
+name = "stackjet.aiReview"
+description = "Run AI review summary"
+
+[[commands]]
+name = "stackjet.push"
+description = "Push to remote"
+
+[[commands]]
+name = "stackjet.pull"
+description = "Pull from remote"
